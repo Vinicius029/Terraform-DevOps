@@ -19,8 +19,8 @@ resource "aws_instance" "LinuxServerTerraform" {
     vpc_security_group_ids = [aws_security_group.meu_sg.id]
 
     root_block_device {
-        volume_size = 10    # tamanho em GB
-        volume_type = "gp3" # tipo do disco (gp3 é o mais moderno e barato)
+        volume_size = 10    
+        volume_type = "gp3" 
     }
 
     tags = {
@@ -59,6 +59,46 @@ resource "aws_security_group" "meu_sg" {
     to_port     = 0
     protocol    = "-1"
     cidr_blocks = ["0.0.0.0/0"]
+  }
+}
+
+resource "aws_vpc" "vpc-terraform" {
+  cidr_block       = "10.0.0.0/24"
+  instance_tenancy = "default"
+
+  tags = {
+    Name = "vpc-terraform"
+  }
+}
+
+resource "aws_subnet" "subnet-terraform" {
+  vpc_id     = aws_vpc.vpc-terraform.id
+  cidr_block = "10.0.5.0/24"
+
+  tags = {
+    Name = "vpc-terraform"
+  }
+}
+
+resource "aws_internet_gateway" "gw-terraform" {
+  vpc_id = vpc-terraform.id
+
+  tags = {
+    Name = "vpc-terraform"
+  }
+}
+
+resource "aws_route_table" "rt-terraform-pub" {
+  vpc_id = aws_vpc.vpc-terraform.id
+
+  route {
+    cidr_block = "0.0.0.0/0"
+    gateway_id = aws_internet_gateway.gw-terraform.id
+  }
+
+
+  tags = {
+    Name = "vpc-terraform"
   }
 }
 

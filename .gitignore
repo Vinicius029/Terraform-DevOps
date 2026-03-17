@@ -5,10 +5,10 @@
 *.tfvars
 .terraform.lock.hcl
 
-# AWS CLI instalador
+
 awscliv2.zip
 aws/
 
-# Chaves SSH (NUNCA suba isso!)
+
 *.pem
 *.pub
